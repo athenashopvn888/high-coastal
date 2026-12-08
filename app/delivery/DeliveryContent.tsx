@@ -9,6 +9,7 @@ import menu from "./delivery-menu.json";
 import styles from "./delivery.module.css";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
+import { resolveDeliveryCatalog } from "../lib/deliveryCatalog";
 
 type Tier = "SHREDS" | "Budget" | "BC Premium" | "CRAFTS" | "Exotics";
 type PriceOption = { key: string; label: string; price: number };
@@ -53,8 +54,8 @@ function ProductPricing({ product }: { product: Product }) {
   </div>;
 }
 
-export default function DeliveryContent() {
-  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+export default function DeliveryContent({ initialProducts = fallbackProducts }: { initialProducts?: typeof menu.products | Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts as Product[]);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -76,9 +77,10 @@ export default function DeliveryContent() {
   useEffect(() => {
     const controller = new AbortController();
     fetch("https://milestone-1-demo.vercel.app/api/catalog?store=LC01", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) setProducts(payload.products);
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        const decided = resolveDeliveryCatalog<Product>({ status: response.status, data: payload, saved: null, snapshot: fallbackProducts });
+        if (decided.source === "live") setProducts(decided.products);
       })
       .catch(() => {});
     return () => controller.abort();
