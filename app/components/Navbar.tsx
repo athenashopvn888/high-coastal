@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import FlowerBogoStrip from "./FlowerBogoStrip";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 import { SHOW_CIGARETTES, isCigaretteHref } from "../lib/siteConfig";
 
 const ALL_LINKS: { href: string; label: string; featured?: boolean }[] = [
@@ -44,6 +45,7 @@ export default function Navbar({ hideThcVape = false }: { hideThcVape?: boolean 
   const visibleLinks = ALL_LINKS.filter((link) => (hideThcVape ? link.href !== "/items/vape-disposables" : true) && (SHOW_CIGARETTES || !isCigaretteHref(link.href)));
 
   return (
+    <>
     <nav className={styles.navbar} id="main-nav">
       <div className={styles.topBar}>
         <Link href="/" className={styles.logo} aria-label="High Coastal Cannabis" style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none" }}>
@@ -89,5 +91,7 @@ export default function Navbar({ hideThcVape = false }: { hideThcVape?: boolean 
       <CohortDeliveryActions />
       {pathname !== "/" ? <FlowerBogoStrip /> : null}
     </nav>
+    <SixRedLeafTopBanner />
+    </>
   );
 }
