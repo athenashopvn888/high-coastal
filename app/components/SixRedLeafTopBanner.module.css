@@ -1,0 +1,45 @@
+.wrap {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 16px 8px;
+  background: transparent;
+}
+
+.banner {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 16px);
+  background: #1a0606;
+  line-height: 0;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.banner:focus-visible {
+  outline: 3px solid #f5d76e;
+  outline-offset: 3px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  background: #1a0606;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 20px 24px 12px;
+  }
+
+  .image {
+    aspect-ratio: 3 / 1;
+  }
+}
