@@ -3,11 +3,12 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("SixRedLeaf banner sits below the store nav and stays off TV boards", async () => {
-  const [layout, navbar, banner, sitemap] = await Promise.all([
+  const [layout, navbar, banner, sitemap, bannerConfig] = await Promise.all([
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/Navbar.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/SixRedLeafTopBanner.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/useSixRedLeafBannerConfig.ts", import.meta.url), "utf8"),
   ]);
 
   assert.doesNotMatch(layout, /SixRedLeafTopBanner/);
@@ -22,8 +23,11 @@ test("SixRedLeaf banner sits below the store nav and stays off TV boards", async
   assert.match(banner, /pathname\.startsWith\("\/tv\/"\)/);
   assert.match(banner, /pathname\.startsWith\("\/tv2\/"\)/);
   assert.match(banner, /return null/);
+  assert.match(banner, /useSixRedLeafBannerConfig\(\)/);
+  assert.match(banner, /!srl\.visible/);
+  assert.match(banner, /href=\{srl\.href\}/);
   assert.match(banner, /rel="sponsored noopener noreferrer"/);
-  assert.match(banner, /https:\/\/sixredleaf.com\/delivery/);
+  assert.match(bannerConfig, /https:\/\/sixredleaf.com\/delivery/);
   assert.match(banner, /Native cigarette carton delivery Toronto - Six Red Leaf \(Sponsored\)/);
   assert.match(sitemap, /SEO_PAGES\.map\(/);
 });
