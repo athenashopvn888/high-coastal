@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/hours`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/delivery`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/cannabis-delivery-lakeshore`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    ...(SHOW_CIGARETTES ? [{ url: `${BASE}/native-cigarettes-lakeshore`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.85 }] : []),
+    ...(SHOW_CIGARETTES ? [{ url: `${BASE}/native-cigarettes-lakeshore`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 }] : []),
     { url: `${BASE}/nicotine-vape-lakeshore`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
   ];
 
