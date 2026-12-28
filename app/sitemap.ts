@@ -114,6 +114,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
+    {
+      url: `${BASE}/resources/how-to-clean-a-quartz-banger`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
   ];
 
   const seoPages: MetadataRoute.Sitemap = SEO_PAGES.map((p) => ({
