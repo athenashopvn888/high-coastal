@@ -463,6 +463,26 @@ export const NATIVE_CIGARETTE_FAQS = [
     question: "Are nicotine vapes the same as Native cigarettes?",
     answer: "No. Native cigarettes are tobacco cartons on the cigarette menu. Nicotine vape is a separate category. Keep both separate from THC vape and flower.",
   },
+  {
+    question: "Where can Clarkson and Port Credit shoppers pick up Native cigarette packs and cartons?",
+    answer: `High Coastal Cannabis is the Lakeshore walk-in at ${STORE_IDENTITY.addressDisplay}, near ${STORE_IDENTITY.intersection} in Clarkson. Port Credit sits east along Lakeshore Rd W. Call ${STORE_IDENTITY.phoneDisplay}.`,
+  },
+  {
+    question: "Is the Lakeshore Native cigarettes counter open 24 hours for packs and cartons?",
+    answer: `Yes. The walk-in door at ${STORE_IDENTITY.streetAddress} is open 24 hours, seven days a week. Adults 19+ need valid photo ID. Overnight pack and carton stock still changes, so check the live menu or call ${STORE_IDENTITY.phoneDisplay}.`,
+  },
+  {
+    question: "Where do pack and carton prices on this Lakeshore page come from?",
+    answer: "Live stock and posted prices come from the same store menu loader that fills /items/cigarettes. This page lists packs and cartons only. A card can change when the Lakeshore shelf changes. Confirm the current figure on the product card or at the 1720 counter.",
+  },
+  {
+    question: "Can I walk in, or ask about delivery, for Native cigarette packs and cartons on Lakeshore?",
+    answer: `Walk-in is the 24-hour counter at ${STORE_IDENTITY.streetAddress} for Clarkson, Port Credit, and Lakeshore Rd W. Cannabis delivery is a separate Lakeshore service; the dispatcher confirms hours and is not the 24-hour walk-in clock. Adults 19+ with valid photo ID.`,
+  },
+  {
+    question: "Does High Coastal list Grabba or smoke accessories with the Lakeshore cigarette menu?",
+    answer: "When those rows are posted, the live cigarette category can include Grabba, Grabba shakers, Backwoods, and nicotine pouches beside Native cigarette packs and cartons. Check the live cards on this page or /items/cigarettes. Adults 19+ only.",
+  },
 ] as const;
 
 export const NICOTINE_VAPE_FAQS = [

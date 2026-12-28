@@ -5,7 +5,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import SafeImage from "../components/SafeImage";
 import { SccHubNav } from "../components/SccHubNav";
+import { getItemPriceDisplay } from "../lib/itemPricing";
+import { getLiveMenu } from "../lib/liveMenu";
 import {
   NATIVE_CIGARETTE_FAQS,
   STORE_IDENTITY as nap,
@@ -14,6 +17,7 @@ import {
   nativeCigarettesPageJsonLd,
 } from "../lib/storeIdentity";
 import styles from "../visit/visit.module.css";
+import pageStyles from "./page.module.css";
 
 const canonical = `${nap.websiteUrl}${nap.nativeCigarettesPath}`;
 const title = "Native Cigarettes on Lakeshore — Clarkson / Port Credit";
@@ -42,6 +46,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = "force-dynamic";
+
 function withPhone(text: string) {
   if (!text.includes(nap.phoneDisplay)) return text;
   const [before, after] = text.split(nap.phoneDisplay);
@@ -56,8 +62,17 @@ function withPhone(text: string) {
   );
 }
 
+function isCigaretteMenuItem(category: string) {
+  const key = String(category || "").toUpperCase();
+  return key === "CIGARETTE" || key === "CIGARETTES" || key.includes("CIGARETTE");
+}
+
 export default async function NativeCigarettesLakeshorePage() {
   if ((await resolveCigaretteRequest(true)) === "unavailable") return <CigaretteUnavailablePage />;
+  const { items } = await getLiveMenu();
+  const cigaretteItems = items.filter((item) => isCigaretteMenuItem(item.category));
+  const extraFaqs = NATIVE_CIGARETTE_FAQS.slice(6);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(nativeCigarettesPageJsonLd()) }} />
@@ -65,6 +80,11 @@ export default async function NativeCigarettesLakeshorePage() {
       <CigaretteSeasonalNotice sticky />
       <main className={styles.main}>
         <section className={styles.hero}>
+          <nav className={pageStyles.breadcrumb} aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span>Native Cigarettes on Lakeshore</span>
+          </nav>
           <p className={styles.eyebrow}>Native cigarettes · Lakeshore / Clarkson / Port Credit · Adults 19+</p>
           <h1>Native Cigarettes on Lakeshore — Clarkson / Port Credit</h1>
           <p className={`${styles.nap} nap`}>
@@ -89,6 +109,77 @@ export default async function NativeCigarettesLakeshorePage() {
             <Link href={nap.hoursPath}>24-hour open-now FAQ</Link>
           </div>
           <SccHubNav current={nap.nativeCigarettesPath} />
+        </section>
+
+        <section className={`${pageStyles.availability} ${pageStyles.wide}`} aria-label="Packs and cartons availability">
+          <h2>Packs &amp; Cartons Only</h2>
+          <p>
+            Cigarette sales at this {nap.streetAddress} counter are packs and cartons only. Adults 19+ need valid photo
+            ID. Live stock and pricing on this page update from the store menu that also fills{" "}
+            <Link href={nap.cigarettesMenuPath}>/items/cigarettes</Link>.
+          </p>
+          <div className={pageStyles.visitFacts}>
+            <p>
+              <strong>{nap.name}</strong>
+              <br />
+              {nap.addressDisplay}
+              <br />
+              Clarkson / Port Credit · Lakeshore Rd W
+              <br />
+              {nap.hoursDisplay} walk-in
+              <br />
+              Phone: <a href={`tel:${nap.phoneIntl}`}>{nap.phoneDisplay}</a>
+            </p>
+            <p>
+              Walk in any hour for listed packs and cartons. Delivery stays a separate Lakeshore service — use{" "}
+              <Link href={nap.deliveryPath}>cannabis delivery on Lakeshore</Link> when a drop is the plan, then confirm
+              the window with the dispatcher.
+            </p>
+          </div>
+        </section>
+
+        <section className={`${pageStyles.menuSection} ${pageStyles.wide}`} aria-labelledby="live-cigarette-menu-heading">
+          <h2 id="live-cigarette-menu-heading">Live Cigarette Product-Card Grid</h2>
+          <p className={pageStyles.menuIntro}>
+            These cards load the current CIGARETTE and CIGARETTES rows from the same live store menu used on{" "}
+            <Link href={nap.cigarettesMenuPath}>/items/cigarettes</Link>. Open a card for the item page, or use the full
+            shelf if a name is missing here.
+          </p>
+          {cigaretteItems.length > 0 ? (
+            <div className={pageStyles.grid}>
+              {cigaretteItems.map((item) => {
+                const itemPrice = getItemPriceDisplay(item.price, item.sku);
+                return (
+                  <Link key={item.sku} href={`/item/${item.slug}`} className={pageStyles.card}>
+                    <span className={pageStyles.cardMedia}>
+                      {item.image ? (
+                        <SafeImage src={item.image} alt={item.name} loading="lazy" className={pageStyles.cardImg} />
+                      ) : (
+                        <span className={pageStyles.cardPlaceholder}>{item.name[0]}</span>
+                      )}
+                    </span>
+                    <span className={pageStyles.cardBody}>
+                      <span className={pageStyles.cardName}>{item.name}</span>
+                      {itemPrice.display ? (
+                        <span className={pageStyles.cardPrice}>{itemPrice.display}</span>
+                      ) : (
+                        <span className={pageStyles.cardPrice}>See live menu</span>
+                      )}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className={pageStyles.emptyState}>
+              <h3>Live cigarette cards are empty right now</h3>
+              <p>
+                Open the current cigarette shelf at <Link href={nap.cigarettesMenuPath}>/items/cigarettes</Link> or call{" "}
+                <a href={`tel:${nap.phoneIntl}`}>{nap.phoneDisplay}</a> before you travel to {nap.streetAddress} for one
+                pack or carton.
+              </p>
+            </div>
+          )}
         </section>
 
         <section>
@@ -168,11 +259,19 @@ export default async function NativeCigarettesLakeshorePage() {
         <section>
           <h2>Native cigarettes FAQ for Lakeshore</h2>
           <div className={styles.faqList}>
-            {NATIVE_CIGARETTE_FAQS.map((faq) => (
+            {NATIVE_CIGARETTE_FAQS.slice(0, 6).map((faq) => (
               <article key={faq.question} className={styles.faqItem}>
                 <h3>{faq.question}</h3>
                 <p>{withPhone(faq.answer)}</p>
               </article>
+            ))}
+          </div>
+          <div className={pageStyles.faqDetails}>
+            {extraFaqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{withPhone(faq.answer)}</p>
+              </details>
             ))}
           </div>
         </section>
