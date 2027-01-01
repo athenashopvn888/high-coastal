@@ -1,4 +1,5 @@
 "use client";
+import SetbCard from "./SetbCard";
 import { useCigaretteState } from "../components/CigaretteStateProvider";
 import { readCigaretteTvHeader } from "../lib/cigDecision";
 import FleetTvTakeover from "../components/fleet/FleetTvTakeover";
@@ -405,6 +406,9 @@ export default function TV2Page() {
                 );
               }
 
+              if (card.id === "CIGARETTES" && tvCig.show && filtered.length) {
+                return <SetbCard postersOn={!daytime} key={card.id} title={card.id === "CIGARETTES" ? tvCig.wording.tv2BoardTitle : card.title} items={filtered} />;
+              }
               return (
                 <ItemCard key={card.id} title={card.id === "CIGARETTES" ? tvCig.wording.tv2BoardTitle : card.title} accent={card.accent}
                   items={filtered} hiIdx={highlights[card.id]||0} preset={card.preset}
